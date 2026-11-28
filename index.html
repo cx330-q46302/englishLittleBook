@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1526">
+<title>線上單字冊｜高中英文段考練習</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1526'/%3E%3Cpath d='M7 9c3-1.6 6-1.6 9 0v15c-3-1.6-6-1.6-9 0z' fill='%23ffd23f'/%3E%3Cpath d='M25 9c-3-1.6-6-1.6-9 0v15c3-1.6 6-1.6 9 0z' fill='%23ff5d8f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="splash">
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="bg-glow g3"></div>
+  <div class="bg-grain"></div>
+</div>
+
+<header class="topbar">
+  <button class="brand" id="brandBtn" type="button" aria-label="回到主頁">
+    <svg viewBox="0 0 32 32" class="brand-icon" aria-hidden="true"><path d="M5 8c3.5-1.8 7-1.8 11 0v17c-4-1.8-7.5-1.8-11 0z" fill="var(--hl-yellow)"/><path d="M27 8c-3.5-1.8-7-1.8-11 0v17c4-1.8 7.5-1.8 11 0z" fill="var(--hl-pink)"/><path d="M16 8v17" stroke="var(--ink-900)" stroke-width="1.6"/></svg>
+    <span class="brand-name">線上單字冊</span>
+    <em class="brand-tag">v1</em>
+  </button>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="soundBtn" type="button" aria-label="切換音效" aria-pressed="true">
+      <svg viewBox="0 0 24 24" class="ic-on" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" class="ic-off" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- 開場畫面 -->
+  <section class="screen screen-splash active" id="screen-splash">
+    <div class="splash-inner">
+      <svg class="splash-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M8 16c7-3.6 14-3.6 24 0v34c-10-3.6-17-3.6-24 0z" fill="var(--hl-yellow)"/>
+        <path d="M56 16c-7-3.6-14-3.6-24 0v34c10-3.6 17-3.6 24 0z" fill="var(--hl-pink)"/>
+        <path d="M32 16v34" stroke="var(--ink-900)" stroke-width="2.4"/>
+        <path d="M14 24c5-1.6 9-1.6 13 0M14 31c5-1.6 9-1.6 13 0M37 24c5-1.6 9-1.6 13 0M37 31c5-1.6 9-1.6 13 0" stroke="var(--ink-900)" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <h1 class="splash-title" aria-label="線上單字冊">
+        <span>線</span><span>上</span><span>單</span><span>字</span><span>冊</span>
+      </h1>
+      <p class="splash-sub">高中英文 ・ 段考單字練習</p>
+      <div class="splash-bar"><i></i></div>
+      <p class="splash-hint">點一下立即開始</p>
+    </div>
+  </section>
+
+  <!-- 主頁 -->
+  <section class="screen" id="screen-home">
+    <div class="home-hero reveal">
+      <p class="kicker">今天也來練一點</p>
+      <h2 class="hero-title">把段考單字<br><mark>練成直覺</mark></h2>
+      <div class="stat-row">
+        <div class="stat"><b id="statQuizzes">0</b><span>累積測驗</span></div>
+        <div class="stat"><b id="statAnswered">0</b><span>累積答題</span></div>
+        <div class="stat"><b id="statAcc">—</b><span>平均正確率</span></div>
+      </div>
+    </div>
+
+    <h3 class="section-title reveal">選擇單字範圍</h3>
+    <div class="range-list">
+      <button class="range-card reveal" type="button" data-range="2000">
+        <span class="spine spine-yellow"></span>
+        <span class="range-head"><span class="range-name">2000單</span><span class="range-badge badge-yellow">基礎 Level 1–2</span></span>
+        <span class="range-desc">國中基礎＋高一核心字，段考打底首選。</span>
+        <span class="range-meta"><span class="range-count" id="count2000"></span><span class="range-go">開始練習<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="range-card locked reveal" type="button" data-range="4500">
+        <span class="spine spine-pink"></span>
+        <span class="range-head"><span class="range-name">4500單</span><span class="range-badge badge-pink">學測 Level 1–4</span></span>
+        <span class="range-desc">學測範圍單字庫，建置中。</span>
+        <span class="range-meta"><span class="range-count">尚未開放</span><span class="range-go muted">敬請期待</span></span>
+      </button>
+      <button class="range-card locked reveal" type="button" data-range="7000">
+        <span class="spine spine-blue"></span>
+        <span class="range-head"><span class="range-name">7000單</span><span class="range-badge badge-blue">分科 Level 1–6</span></span>
+        <span class="range-desc">分科測驗範圍單字庫，建置中。</span>
+        <span class="range-meta"><span class="range-count">尚未開放</span><span class="range-go muted">敬請期待</span></span>
+      </button>
+    </div>
+
+    <div class="history-head reveal">
+      <h3 class="section-title">最近測驗</h3>
+      <button class="link-btn" id="clearHistoryBtn" type="button">清除紀錄</button>
+    </div>
+    <ul class="history-list reveal" id="historyList"></ul>
+    <p class="history-empty reveal" id="historyEmpty">還沒有測驗紀錄，選一個範圍開始吧！</p>
+  </section>
+
+  <!-- 測驗設定 -->
+  <section class="screen" id="screen-setup">
+    <div class="screen-head">
+      <button class="back-btn" type="button" data-back="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>返回</button>
+      <div class="screen-head-text">
+        <h2 id="setupTitle">2000單</h2>
+        <p id="setupSub"></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">出題範圍</span>
+      <div class="chip-row" id="rangeChips"></div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">測驗模式</span>
+      <div class="mode-grid" id="modeCards">
+        <button class="mode-card" type="button" data-mode="enzh">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9M7.5 3v2M4.5 5c.6 4 3 7 6.5 8.5M10.5 5c-.6 4-3 7-6.5 8.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M13 20l4-9 4 9M14.3 17h5.4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>英文選中文</b><span>看單字，選出正確中文</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="zhen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM6 6.5h3M7.5 5v4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 20l4-9 4 9M14.3 17h5.4M13 8h8M17 5v6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>中文選英文</b><span>看中文，選出正確單字</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="fill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="M14.5 6.5l3 3" stroke="currentColor" stroke-width="1.7"/></svg>
+          <b>填入英文</b><span>看中文，拼出完整單字</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">題數</span>
+      <div class="count-row">
+        <button class="stepper" id="countMinus" type="button" aria-label="減少題數">−</button>
+        <input id="countInput" type="number" min="1" step="1" value="20" inputmode="numeric" aria-label="題數">
+        <button class="stepper" id="countPlus" type="button" aria-label="增加題數">＋</button>
+        <div class="chip-row presets" id="countPresets">
+          <button class="chip" type="button" data-count="10">10</button>
+          <button class="chip" type="button" data-count="20">20</button>
+          <button class="chip" type="button" data-count="30">30</button>
+          <button class="chip" type="button" data-count="50">50</button>
+        </div>
+      </div>
+      <p class="field-hint" id="countHint"></p>
+    </div>
+
+    <div class="field toggle-row">
+      <label class="toggle"><input type="checkbox" id="autoNextToggle"><span class="switch"></span><span class="toggle-text">答完自動下一題</span></label>
+      <label class="toggle"><input type="checkbox" id="hintToggle" checked><span class="switch"></span><span class="toggle-text">填入題顯示首字母提示</span></label>
+    </div>
+
+    <p class="setup-summary" id="setupSummary"></p>
+    <button class="btn-primary btn-start" id="startBtn" type="button">開始測驗</button>
+  </section>
+
+  <!-- 測驗進行 -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz-top">
+      <button class="back-btn" id="quizExitBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>離開</button>
+      <span class="quiz-progress-text" id="quizProgress"></span>
+      <span class="quiz-score" id="quizScore"></span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-prompt">
+        <span class="pos-chip" id="quizPos"></span>
+        <div class="quiz-headword" id="quizHeadword"></div>
+        <p class="quiz-hint" id="quizHint"></p>
+      </div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-fill" id="quizFill" hidden>
+        <input id="fillInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="輸入英文單字…" aria-label="填入英文單字">
+        <button class="btn-primary" id="fillSubmit" type="button">送出</button>
+      </div>
+      <div class="quiz-feedback" id="quizFeedback" hidden>
+        <b id="feedbackTitle"></b>
+        <p class="feedback-example" id="feedbackExample"></p>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn-ghost" id="skipBtn" type="button">跳過此題</button>
+        <button class="btn-primary" id="nextBtn" type="button" hidden>下一題</button>
+      </div>
+    </div>
+    <p class="quiz-key-hint">鍵盤 1–4 選答案 ・ Enter 下一題</p>
+  </section>
+
+  <!-- 測驗結果 -->
+  <section class="screen" id="screen-result">
+    <div class="result-hero">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-track" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+      </svg>
+      <div class="result-center"><b id="resultPct">0%</b><span>正確率</span></div>
+    </div>
+    <h2 class="result-grade" id="resultGrade"></h2>
+    <p class="result-sub" id="resultSub"></p>
+    <div class="result-stats">
+      <div class="stat"><b id="rCorrect"></b><span>答對</span></div>
+      <div class="stat"><b id="rTotal"></b><span>題數</span></div>
+      <div class="stat"><b id="rTime"></b><span>花費時間</span></div>
+      <div class="stat"><b id="rStreak"></b><span>最長連對</span></div>
+    </div>
+    <div id="wrongWrap">
+      <div class="history-head"><h3 class="section-title">錯題清單 <span class="wrong-count" id="wrongCount"></span></h3></div>
+      <ul class="wrong-list" id="wrongList"></ul>
+    </div>
+    <div class="result-actions">
+      <button class="btn-primary" id="retryWrongBtn" type="button">錯題重測</button>
+      <button class="btn-secondary" id="againBtn" type="button">再測一次</button>
+      <button class="btn-ghost" id="homeBtn" type="button">回主頁</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modalCancel" type="button">取消</button>
+      <button class="btn-primary" id="modalOk" type="button">確定</button>
+    </div>
+  </div>
+</div>
+
+<div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
