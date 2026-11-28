@@ -55,7 +55,7 @@
   <!-- 主頁 -->
   <section class="screen" id="screen-home">
     <div class="home-hero reveal">
-      <p class="kicker">網站更新時間:2026.11.28</p>
+     <p class="kicker">網站更新時間:2026.11.28</p>
       <h2 class="hero-title">段考期訓練<br><mark>你今天練了嗎？</mark></h2>
       <div class="stat-row">
         <div class="stat"><b id="statQuizzes">0</b><span>累積測驗</span></div>
@@ -71,6 +71,12 @@
         <span class="range-head"><span class="range-name">2000單</span><span class="range-badge badge-yellow">基礎 Level 1–2</span></span>
         <span class="range-desc">國中基礎＋高一核心字，段考打底首選。</span>
         <span class="range-meta"><span class="range-count" id="count2000"></span><span class="range-go">開始練習<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="range-card reveal" type="button" data-range="stage2">
+        <span class="spine spine-mix"></span>
+        <span class="range-head"><span class="range-name">二段範圍單字</span><span class="range-badge badge-mix">段考二段 ・ 課本＋雜誌</span></span>
+        <span class="range-desc">龍騰課本 L4–L6＋雜誌 9/15–9/30，可選課本、雜誌或混合出題。</span>
+        <span class="range-meta"><span class="range-count" id="countStage2"></span><span class="range-go">挑選範圍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </button>
       <button class="range-card locked reveal" type="button" data-range="4500">
         <span class="spine spine-pink"></span>
@@ -92,6 +98,38 @@
     </div>
     <ul class="history-list reveal" id="historyList"></ul>
     <p class="history-empty reveal" id="historyEmpty">還沒有測驗紀錄，選一個範圍開始吧！</p>
+  </section>
+
+  <!-- 二段範圍：挑選來源 -->
+  <section class="screen" id="screen-source">
+    <div class="screen-head">
+      <button class="back-btn" id="srcBackBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>返回</button>
+      <div class="screen-head-text">
+        <h2>二段範圍單字</h2>
+        <p>挑選這次要考的出題來源</p>
+      </div>
+    </div>
+    <div class="range-list" id="sourceList">
+      <button class="range-card reveal" type="button" data-range="stage2book">
+        <span class="spine spine-green"></span>
+        <span class="range-head"><span class="range-name">課本單字</span><span class="range-badge badge-green">龍騰 L4–L6</span></span>
+        <span class="range-desc">課本 Words in Use、實用片語與課外補充字，依單課分範圍。</span>
+        <span class="range-meta"><span class="range-count" id="srcBookCount"></span><span class="range-go">開始練習<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="range-card reveal" type="button" data-range="stage2mag">
+        <span class="spine spine-orange"></span>
+        <span class="range-head"><span class="range-name">雜誌單字</span><span class="range-badge badge-orange">9/15–9/30</span></span>
+        <span class="range-desc">雜誌文章單字與片語，依文章日期分範圍。</span>
+        <span class="range-meta"><span class="range-count" id="srcMagCount"></span><span class="range-go">開始練習<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="range-card reveal" type="button" data-range="stage2mix">
+        <span class="spine spine-mix"></span>
+        <span class="range-head"><span class="range-name">混合模式</span><span class="range-badge badge-mix">課本＋雜誌</span></span>
+        <span class="range-desc">課本與雜誌單字混合抽題，重複單字自動去重，最接近段考實戰。</span>
+        <span class="range-meta"><span class="range-count" id="srcMixCount"></span><span class="range-go">開始練習<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+    </div>
+    <p class="field-hint source-hint">測驗隨機抽題，不按字母順序；也可以只挑某一課或某一篇文章練習。</p>
   </section>
 
   <!-- 測驗設定 -->
@@ -229,6 +267,7 @@
 
 <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
 
+<script src="words-stage2.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

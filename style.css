@@ -88,6 +88,7 @@ input{font-family:inherit}
 .reveal{animation:revealIn .55s ease both}
 .range-list .reveal:nth-child(2){animation-delay:.08s}
 .range-list .reveal:nth-child(3){animation-delay:.16s}
+.range-list .reveal:nth-child(4){animation-delay:.24s}
 @keyframes revealIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* ---------- 開場 ---------- */
@@ -132,12 +133,19 @@ input{font-family:inherit}
 .spine-yellow{background:linear-gradient(180deg,var(--hl-yellow),var(--hl-orange))}
 .spine-pink{background:linear-gradient(180deg,var(--hl-pink),#c9184a)}
 .spine-blue{background:linear-gradient(180deg,var(--hl-blue),#0077b6)}
+.spine-green{background:linear-gradient(180deg,var(--hl-green),#0a8f6c)}
+.spine-orange{background:linear-gradient(180deg,var(--hl-orange),#d95d00)}
+.spine-mix{background:linear-gradient(180deg,var(--hl-yellow),var(--hl-pink) 52%,var(--hl-blue))}
 .range-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .range-name{font-size:26px;font-weight:800;letter-spacing:1px}
 .range-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--ink-900)}
 .badge-yellow{background:var(--hl-yellow)}
 .badge-pink{background:var(--hl-pink)}
 .badge-blue{background:var(--hl-blue)}
+.badge-green{background:var(--hl-green)}
+.badge-orange{background:var(--hl-orange)}
+.badge-mix{background:linear-gradient(90deg,var(--hl-yellow),var(--hl-pink))}
+.source-hint{margin-top:16px}
 .range-desc{display:block;margin-top:6px;font-size:13.5px;color:var(--ink-text-soft);line-height:1.6}
 .range-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
 .range-count{font-size:13px;font-weight:800;color:var(--ink-text);letter-spacing:.5px}
