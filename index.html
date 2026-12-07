@@ -55,7 +55,7 @@
   <!-- 主頁 -->
   <section class="screen" id="screen-home">
     <div class="home-hero reveal">
-     <p class="kicker">網站更新時間:2026.11.28</p>
+     <p class="kicker">網站更新時間:2026.12.7</p>
       <h2 class="hero-title">段考期訓練<br><mark>你今天練了嗎？</mark></h2>
       <div class="stat-row">
         <div class="stat"><b id="statQuizzes">0</b><span>累積測驗</span></div>
@@ -77,6 +77,12 @@
         <span class="range-head"><span class="range-name">二段範圍單字</span><span class="range-badge badge-mix">段考二段 ・ 課本＋雜誌</span></span>
         <span class="range-desc">龍騰課本 L4–L6＋雜誌 9/15–9/30，可選課本、雜誌或混合出題。</span>
         <span class="range-meta"><span class="range-count" id="countStage2"></span><span class="range-go">挑選範圍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="range-card reveal" type="button" data-range="stage3book">
+        <span class="spine spine-mix"></span>
+        <span class="range-head"><span class="range-name">三段範圍單字</span><span class="range-badge badge-mix">段考三段 ・ 龍騰課本</span></span>
+        <span class="range-desc">龍騰課本 L7–L9，依課次選擇範圍練習。</span>
+        <span class="range-meta"><span class="range-count" id="countStage3"></span><span class="range-go">挑選範圍<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </button>
       <button class="range-card locked reveal" type="button" data-range="4500">
         <span class="spine spine-pink"></span>
@@ -267,7 +273,7 @@
 
 <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
 
-<script src="words-stage2.js"></script>
+<script src="word.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
