@@ -134,7 +134,7 @@ function renderHome() {
   $("statAcc").textContent = answered ? Math.round((correct / answered) * 100) + "%" : "—";
   $("count2000").textContent = `${RANGES["2000"].words.length} 字 ・ 已開放`;
   $("countStage2").textContent = `${RANGES.stage2mix.words.length} 字 ・ 已開放`;
-  $("countStage3").textContent = `${RANGES.stage3book.words.length} 字 ・ L7–L9`;
+  $("countStage3").textContent = `${RANGES.stage3book.words.length} 字 ・ 已開放L7–L9課`;
   const list = $("historyList");
   list.innerHTML = h.slice(0, 6).map((r) => {
     const pct = Math.round((r.correct / r.total) * 100);
